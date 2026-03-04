@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>LUMIÈRE SKIN — Îngrijire premium a feței</title>
+    <style>
+      :root {
+        --bg: #fafafa;
+        --bg-soft: #ffffff;
+        --text: #1a1e24;
+        --muted: #626d7d;
+        --line: #e7ebf0;
+        --primary: #202f6f;
+        --accent: #7a90ff;
+        --rose: #ff8db4;
+        --mint: #b8f4d7;
+        --gold: #f2d88e;
+        --shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at 100% 0%, #f0f5ff 0, var(--bg) 30%), var(--bg);
+        color: var(--text);
+        font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        width: min(1160px, 92vw);
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar-inner {
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        color: var(--primary);
+      }
+
+      .brand small {
+        color: var(--rose);
+      }
+
+      .menu {
+        display: flex;
+        gap: 18px;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-main {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #fff;
+        padding: 12px 18px;
+        box-shadow: 0 10px 24px rgba(32, 47, 111, 0.25);
+      }
+
+      .btn-soft {
+        background: #fff;
+        color: var(--primary);
+        border: 1px solid #d7def0;
+        padding: 12px 18px;
+      }
+
+      .hero {
+        padding: 72px 0 56px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 22px;
+      }
+
+      .hero-main {
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        border-radius: calc(var(--radius) + 4px);
+        box-shadow: var(--shadow);
+        padding: 34px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.83rem;
+        color: #3d4b7a;
+        border: 1px solid #dbe2ff;
+        background: #f4f7ff;
+        border-radius: 999px;
+        padding: 8px 11px;
+      }
+
+      h1 {
+        margin: 14px 0 12px;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1.07;
+        color: #111526;
+      }
+
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.75;
+        font-size: 1.03rem;
+      }
+
+      .hero-actions {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .trust {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .trust div {
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #fcfdff;
+        padding: 11px;
+        text-align: center;
+        font-size: 0.86rem;
+        color: #4f5a69;
+      }
+
+      .hero-side {
+        display: grid;
+        gap: 12px;
+      }
+
+      .stat,
+      .mini-card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .stat {
+        padding: 18px;
+      }
+
+      .stat .num {
+        font-size: 1.65rem;
+        font-weight: 900;
+        color: #1c2f83;
+      }
+
+      .stat .txt {
+        margin-top: 6px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .mini-card {
+        padding: 16px;
+      }
+
+      .mini-card strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .mini-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: clamp(1.45rem, 2.6vw, 2.3rem);
+      }
+
+      .section-sub {
+        margin: 0 0 24px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .icon {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        font-size: 1.25rem;
+        background: linear-gradient(135deg, #eef2ff, #ffeef5);
+        border: 1px solid #dde4ff;
+      }
+
+      .card h3 {
+        margin: 0 0 9px;
+        font-size: 1.08rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .routine {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .routine-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .routine-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-weight: 800;
+      }
+
+      .pill {
+        display: inline-block;
+        font-size: 0.75rem;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: #556176;
+        background: #f9fbff;
+      }
+
+      .steps {
+        margin: 0;
+        padding-left: 19px;
+        color: #3b4453;
+        line-height: 1.68;
+      }
+
+      .steps li {
+        margin-bottom: 7px;
+      }
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .product {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .product-head {
+        padding: 17px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, #f8fbff, #fff);
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        color: #374f9e;
+        border: 1px solid #cfdafe;
+        background: #f2f6ff;
+      }
+
+      .product h4 {
+        margin: 10px 0 6px;
+        font-size: 1.13rem;
+      }
+
+      .price {
+        font-weight: 900;
+        color: #223687;
+      }
+
+      .product-body {
+        padding: 16px;
+      }
+
+      .list {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .list li {
+        margin-bottom: 6px;
+      }
+
+      .row {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .rating {
+        color: #d1931b;
+        font-weight: 700;
+        font-size: 0.88rem;
+      }
+
+      .ingredients {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .ing {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        padding: 14px;
+        box-shadow: var(--shadow);
+      }
+
+      .ing strong {
+        display: block;
+        margin-bottom: 7px;
+      }
+
+      .ing p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      blockquote {
+        margin: 0;
+        line-height: 1.75;
+        color: #2a3343;
+      }
+
+      .author {
+        margin-top: 11px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .faq {
+        display: grid;
+        gap: 10px;
+      }
+
+      details {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: var(--shadow);
+        padding: 12px 14px;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      details p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .cta {
+        background: linear-gradient(130deg, #eef4ff, #fff2f7);
+        border: 1px solid #dee6fa;
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .cta p {
+        margin: 0 0 14px;
+        color: #495566;
+        line-height: 1.7;
+      }
+
+      .note {
+        margin-top: 10px;
+        color: #707a89;
+        font-size: 0.87rem;
+      }
+
+      footer {
+        padding: 34px 0 50px;
+        text-align: center;
+        color: #7c8594;
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 980px) {
+        .menu {
+          display: none;
+        }
+
+        .hero-grid,
+        .routine,
+        .grid-3,
+        .products,
+        .ingredients,
+        .testimonials {
+          grid-template-columns: 1fr;
+        }
+
+        .trust {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">LUMIÈRE <small>SKIN</small></div>
+        <nav class="menu">
+          <a href="#beneficii">Beneficii</a>
+          <a href="#rutina">Rutina</a>
+          <a href="#produse">Produse</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn btn-main" href="#produse">Shop now</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <article class="hero-main">
+          <span class="eyebrow">✨ Landing privat prin link • design clean, alb, elegant</span>
+          <h1>
+            Piele curată, luminoasă,
+            <br />
+            fără compromisuri.
+          </h1>
+          <p class="lead">
+            Descoperă rutina completă de îngrijire a feței, construită simplu: curățare blândă,
+            hidratare intensă, protecție zilnică și rezultate vizibile. Formule moderne, ingrediente
+            verificate și o experiență premium pe care clienții o simt din prima săptămână.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#produse" class="btn btn-main">Vezi gama completă</a>
+            <a href="#rutina" class="btn btn-soft">Începe rutina corect</a>
+          </div>
+
+          <div class="trust">
+            <div>🧪 Formule testate dermatologic</div>
+            <div>🚚 Livrare rapidă 24-48h</div>
+            <div>💬 Consultanță gratuită la comandă</div>
+          </div>
+        </article>
+
+        <aside class="hero-side">
+          <div class="stat">
+            <div class="num">94%</div>
+            <div class="txt">dintre cliente raportează piele mai uniformă în primele 14 zile.</div>
+          </div>
+          <div class="stat">
+            <div class="num">+3.2x</div>
+            <div class="txt">creștere medie a hidratării după folosirea setului complet AM + PM.</div>
+          </div>
+          <div class="mini-card">
+            <strong>🎯 Focusul nostru</strong>
+            <p>
+              Mai puține produse, mai multă eficiență. Rutine clare, ingrediente reale, rezultate măsurabile.
+            </p>
+          </div>
+          <div class="mini-card">
+            <strong>🔒 Discreție & calitate</strong>
+            <p>
+              Comandă ambalată discret, suport rapid și recomandări personalizate pentru tipul tău de piele.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="beneficii">
+      <div class="container">
+        <h2 class="section-title">De ce să alegi această gamă de îngrijire a feței</h2>
+        <p class="section-sub">
+          Nu vindem doar produse, ci un sistem de îngrijire care elimină confuzia. Fiecare pas are rol clar,
+          iar combinația ingredientelor este gândită să lucreze împreună — nu să se anuleze.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">💧</div>
+            <h3>Hidratare pe termen lung</h3>
+            <p>
+              Acid hialuronic multi-weight + ceramide pentru barieră cutanată sănătoasă și elasticitate
+              vizibil îmbunătățită.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🌿</div>
+            <h3>Calmare pentru ten sensibil</h3>
+            <p>
+              Niacinamide, pantenol și extracte botanice blânde reduc roșeața și senzația de piele „care ține”.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">☀️</div>
+            <h3>Protecție anti-aging zilnică</h3>
+            <p>
+              SPF modern, fără peliculă grea, protejează împotriva foto-îmbătrânirii și menține textura fină.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="rutina">
+      <div class="container">
+        <h2 class="section-title">Rutina completă în 2 minute: dimineața și seara</h2>
+        <p class="section-sub">
+          Fără zece pași complicați. Doar ordinea corectă, aplicare inteligentă și consistență.
+        </p>
+
+        <div class="routine">
+          <div class="routine-card">
+            <div class="routine-title">🌤️ Rutina de dimineață <span class="pill">AM</span></div>
+            <ol class="steps">
+              <li><strong>Gel de curățare blând</strong> — îndepărtează excesul de sebum fără să usuce.</li>
+              <li><strong>Ser cu niacinamide 5%</strong> — uniformizează tonul și reduce porii dilatați.</li>
+              <li><strong>Cremă hidratantă light</strong> — menține hidratarea pe parcursul zilei.</li>
+              <li><strong>SPF 50</strong> — obligatoriu pentru protecție și prevenirea petelor.</li>
+            </ol>
+          </div>
+
+          <div class="routine-card">
+            <div class="routine-title">🌙 Rutina de seară <span class="pill">PM</span></div>
+            <ol class="steps">
+              <li><strong>Dublă curățare</strong> — balsam + gel pentru îndepărtarea completă a impurităților.</li>
+              <li><strong>Ser cu peptide</strong> — susține fermitatea și regenerarea nocturnă.</li>
+              <li><strong>Cremă reparatoare</strong> — refacerea barierei cutanate în timpul somnului.</li>
+              <li><strong>Masca hidratantă</strong> (2x/săptămână) pentru efect de "glass skin".</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="produse">
+      <div class="container">
+        <h2 class="section-title">Seturi recomandate pentru vânzare rapidă</h2>
+        <p class="section-sub">
+          Trei pachete clare pentru conversie bună: Entry, Daily Hero, Premium Glow.
+        </p>
+
+        <div class="products">
+          <article class="product">
+            <div class="product-head">
+              <span class="tag">Entry Kit</span>
+              <h4>Fresh Start Duo</h4>
+              <div class="price">349 MDL</div>
+            </div>
+            <div class="product-body">
+              <ul class="list">
+                <li>Gel de curățare 200ml</li>
+                <li>Cremă hidratantă 50ml</li>
+                <li>Potrivit pentru ten normal-mixt</li>
+                <li>Perfect pentru început de rutină</li>
+              </ul>
+              <div class="row">
+                <span class="rating">★★★★☆ 4.7</span>
+                <button class="btn btn-main">Adaugă în coș</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-head">
+              <span class="tag">Best Seller</span>
+              <h4>Daily Hero Set</h4>
+              <div class="price">599 MDL</div>
+            </div>
+            <div class="product-body">
+              <ul class="list">
+                <li>Curățare + ser niacinamide + cremă + SPF</li>
+                <li>Rezultate vizibile pe textură și luminozitate</li>
+                <li>Ideal pentru uz zilnic, fără iritare</li>
+                <li>Raport excelent calitate/preț</li>
+              </ul>
+              <div class="row">
+                <span class="rating">★★★★★ 4.9</span>
+                <button class="btn btn-main">Ia bestsellerul</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-head">
+              <span class="tag">Premium</span>
+              <h4>Night Repair Pro</h4>
+              <div class="price">899 MDL</div>
+            </div>
+            <div class="product-body">
+              <ul class="list">
+                <li>Peptide + cremă reparatoare + mască intensivă</li>
+                <li>Focus pe fermitate și aspect odihnit</li>
+                <li>Texturi luxoase, absorbție rapidă</li>
+                <li>Pentru cliente care vor efect premium</li>
+              </ul>
+              <div class="row">
+                <span class="rating">★★★★★ 5.0</span>
+                <button class="btn btn-main">Activează Premium</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Ingrediente vedetă și ce fac ele real</h2>
+        <p class="section-sub">
+          Termeni clari, fără marketing exagerat. Doar ce contează pentru pielea ta.
+        </p>
+
+        <div class="ingredients">
+          <article class="ing">
+            <strong>Niacinamide</strong>
+            <p>Ajută la uniformizare, echilibrarea sebumului și reducerea aspectului porilor.</p>
+          </article>
+
+          <article class="ing">
+            <strong>Acid hialuronic</strong>
+            <p>Leagă apa în piele, oferind volum, elasticitate și senzație de confort.</p>
+          </article>
+
+          <article class="ing">
+            <strong>Peptide</strong>
+            <p>Sprijină fermitatea pielii și oferă aspect mai neted în rutina de noapte.</p>
+          </article>
+
+          <article class="ing">
+            <strong>Ceramide</strong>
+            <p>Refac bariera cutanată, reduc pierderea apei și calmează sensibilitatea.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Rezultate povestite de cliente</h2>
+        <div class="testimonials">
+          <article class="card">
+            <blockquote>
+              „După două săptămâni, machiajul se așază mult mai frumos. Tenul e mai calm și uniform.”
+            </blockquote>
+            <div class="author">— Ana, 27 ani</div>
+          </article>
+
+          <article class="card">
+            <blockquote>
+              „În sfârșit o rutină simplă pe care o pot ține zilnic. SPF-ul nu lasă peliculă albă.”
+            </blockquote>
+            <div class="author">— Marina, 33 ani</div>
+          </article>
+
+          <article class="card">
+            <blockquote>
+              „Setul de noapte a fost game changer. Dimineața pielea arată odihnită și mai luminoasă.”
+            </blockquote>
+            <div class="author">— Olesea, 31 ani</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Întrebări frecvente</h2>
+        <div class="faq">
+          <details>
+            <summary>În cât timp apar rezultate?</summary>
+            <p>
+              Primele schimbări (hidratare, confort, luminozitate) apar de regulă în 7-14 zile. Pentru uniformizare
+              și fermitate, oferă-i pielii 4-8 săptămâni de consistență.
+            </p>
+          </details>
+
+          <details>
+            <summary>Pot combina produsele cu alte branduri?</summary>
+            <p>
+              Da, dar recomandăm introducerea treptată și evitarea suprapunerii ingredientelor active puternice
+              în aceeași seară.
+            </p>
+          </details>
+
+          <details>
+            <summary>Ce fac dacă am ten sensibil?</summary>
+            <p>
+              Începe cu setul Entry, aplică o zi da/una nu pentru ser și adaugă treptat. Dacă apare disconfort,
+              redu frecvența și prioritizează hidratarea + bariera cutanată.
+            </p>
+          </details>
+
+          <details>
+            <summary>Se poate oferi și ca pachet cadou?</summary>
+            <p>
+              Da. Pachetele Daily Hero și Premium includ opțiune de ambalare elegantă pentru cadou.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2 class="section-title" style="margin-top: 0">Ready pentru un ten care arată impecabil zi de zi?</h2>
+          <p>
+            Alege setul potrivit și începe de azi. O rutină bine construită nu doar că îți îmbunătățește pielea,
+            ci îți simplifică toată dimineața.
+          </p>
+          <a href="#produse" class="btn btn-main">Comandă pachetul tău</a>
+          <a href="#rutina" class="btn btn-soft" style="margin-left: 8px">Vezi pașii exacți</a>
+          <div class="note">*Pagină de campanie privată, optimizată pentru acces direct pe link.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>LUMIÈRE SKIN • Beauty landing page premium • White concept</footer>
+  </body>
+</html>
